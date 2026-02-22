@@ -1,0 +1,57 @@
+# Maintainer: Prince Paul <prince dot paul dot k at gmail dot com>
+pkgname=google-antigravity-bin
+pkgver=1.18.4
+pkgrel=1
+pkgdesc="Google Antigravity IDE (binary) - Precompiled official .deb repackaged for Arch - An agentic development platform from Google, evolving the IDE into the agent-first era."
+arch=('x86_64')
+url="https://antigravity.google/"
+license=('custom')
+provides=('antigravity' 'google-antigravity')
+conflicts=('antigravity' 'google-antigravity')
+depends=('alsa-lib'
+    'dbus'
+    'gnupg'
+    'libnotify'
+    'libsecret'
+    'libxkbfile'
+    'libxss'
+    'nss'
+    'gtk3'
+    'xdg-utils'
+    'ripgrep'
+    'fd')
+makedepends=('tar' 'sed' 'desktop-file-utils')
+options=('!strip')
+
+source=("https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/pool/antigravity-debian/antigravity_1.18.4-1771638098_amd64_72f97454beb720380cfbdd654ab03301.deb"
+    "https://gitlab.archlinux.org/archlinux/packaging/packages/code/-/raw/main/code.sh")
+
+sha256sums=('e0d380717480b45247e8cb40a37c314bc42d0e71c34de7810ae45bbede4db140'
+    '5da1525b5fe804b9192c05e1cbf8d751d852e3717fb2787c7ffe98fd5d93e8c1')
+
+build() {
+    tar -xf "data.tar.xz"
+
+    mkdir -p usr/share/metainfo
+    if [ -d usr/share/appdata ]; then
+        shopt -s dotglob nullglob
+        mv usr/share/appdata/* usr/share/metainfo/ || true
+        shopt -u dotglob nullglob
+        rmdir usr/share/appdata 2>/dev/null || true
+    fi
+
+    chmod 4755 usr/share/antigravity/chrome-sandbox
+
+    echo "#!/bin/bash" > antigravity.sh
+    echo "exec /usr/share/antigravity/antigravity \"\$@\"" >> antigravity.sh
+}
+
+package() {
+    cp -r --reflink=auto usr "${pkgdir}/usr"
+
+    install -Dm755 antigravity.sh \
+        "${pkgdir}/usr/bin/antigravity"
+
+    ln -s /usr/bin/antigravity \
+        "${pkgdir}/usr/bin/google-antigravity"
+}
