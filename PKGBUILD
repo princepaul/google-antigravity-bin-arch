@@ -1,6 +1,6 @@
 # Maintainer: Prince Paul <prince dot paul dot k at gmail dot com>
 pkgname=google-antigravity-bin
-pkgver=1.18.4
+pkgver=1.19.6
 pkgrel=1
 pkgdesc="Google Antigravity IDE (binary) - Precompiled official .deb repackaged for Arch - An agentic development platform from Google, evolving the IDE into the agent-first era."
 arch=('x86_64')
@@ -23,10 +23,10 @@ depends=('alsa-lib'
 makedepends=('tar' 'sed' 'desktop-file-utils')
 options=('!strip')
 
-source=("https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/pool/antigravity-debian/antigravity_1.18.4-1771638098_amd64_72f97454beb720380cfbdd654ab03301.deb"
+source=("https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/pool/antigravity-debian/antigravity_1.19.6-1772152296_amd64_4adf927f23143e77a9a759c97e46fe6f.deb"
     "https://gitlab.archlinux.org/archlinux/packaging/packages/code/-/raw/main/code.sh")
 
-sha256sums=('e0d380717480b45247e8cb40a37c314bc42d0e71c34de7810ae45bbede4db140'
+sha256sums=('04da15e1db2b7bd9c39708d62a2a42fc4e42ceafd977aac9a638c771117a3d7b'
     '5da1525b5fe804b9192c05e1cbf8d751d852e3717fb2787c7ffe98fd5d93e8c1')
 
 build() {
